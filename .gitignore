@@ -1,0 +1,36 @@
+# Zephyr / nRF Connect SDK build output
+/build*/
+twister-out*/
+/compile_commands.json
+.cache/
+
+# Native builds of tests/*.c
+*.o
+*.out
+*.dSYM/
+
+# Board console captures (keep any saved as measurements)
+*.log
+!/measurements/**/*.log
+
+# Plot written by tools/plot_phase_demo.py
+/phase_demo.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*~
+
+# macOS
+.DS_Store
+._*

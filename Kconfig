@@ -1,0 +1,119 @@
+#
+# Copyright (c) 2024 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+menu "Bluetooth ISO time sync sample"
+
+config EXPERIMENTAL_PROPAGATION_COMPENSATION
+	bool "Subtract CS propagation from receiver presentation timing (experimental)"
+	default n
+	help
+	  Enable only after verifying controller timestamp reference semantics.
+	  Picosecond arithmetic does not improve the 1 us GRTC resolution.
+
+config RECEIVER_OUTPUT_LATENCY_PS
+	int "Calibrated receiver output latency in picoseconds"
+	default 0
+	range 0 1000000000
+
+config CS_PHASE_LOG
+	bool "Log raw Channel Sounding phases instead of synchronizing"
+	default n
+	depends on BT_CHANNEL_SOUNDING
+	help
+	  Test build that shows whether the phase difference between two boards
+	  carries clock information. Both boards need it. The CIS is never
+	  created, so there is no time sync or timepulse output. Analyze the two
+	  console logs with tools/cs_phase_analyze.py.
+
+config PHASE_SYNC
+	bool "Drive the 1 PPS output from Channel Sounding phases (experimental)"
+	default n
+	depends on BT_CHANNEL_SOUNDING && BT_L2CAP_DYNAMIC_CHANNEL
+	select CS_PHASE_LOG
+	help
+	  The receiver steers its 32 MHz crystal to the master's instead of using
+	  ISO timestamps. Both boards need it. Relies on a radio event that Nordic
+	  does not support using, see src/cs_step_time.c.
+
+config CS_PHASE_LOG_RAW
+	bool "Print the raw phases of every sweep"
+	default y if !PHASE_SYNC
+	depends on CS_PHASE_LOG
+
+config PHASE_SYNC_WIRE_CHECK
+	bool "Check the pulses with a wire between the boards"
+	default n
+	depends on PHASE_SYNC
+	help
+	  Connect each board's P1.14 to the other's P1.12, and the grounds. The
+	  receiver then moves its pulse slowly by up to 35 ns each way, and both
+	  boards report when they see the other's edge. Analyze the two logs with
+	  tools/phase_wire_check.py. The 1 PPS output is not usable meanwhile.
+
+choice ISO_TIME_SYNC_STARTUP_ROLE
+	prompt "Startup role"
+	default ISO_TIME_SYNC_ROLE_INTERACTIVE
+
+config ISO_TIME_SYNC_ROLE_INTERACTIVE
+	bool "Select the role on the console"
+
+config ISO_TIME_SYNC_ROLE_MASTER
+	bool "CIS central transmitter (master)"
+
+config ISO_TIME_SYNC_ROLE_RECEIVER
+	bool "CIS peripheral receiver"
+
+endchoice
+
+config SDU_INTERVAL_US
+	int "SDU interval to be used in microseconds"
+	default 10000
+	help
+	  The SDU interval determines how often the button
+	  value will be transmitted to the receiving devices.
+
+config TIMED_LED_PRESENTATION_DELAY_US
+	int "The delay of presenting the new value of the LED"
+	default 5000
+	help
+	  The presentation delay of the LED represents the time
+	  from the SDU synchronization reference until the value
+	  is applied.
+	  The application needs to ensure it can process the
+	  received SDU within this amount of time.
+	  The end-to-end latency will be at least the sum
+	  of the configured transport latency and presentation delay
+
+config TIMED_LED_PULSE_DURATION_US
+	int "Duration of the synchronized LED pulse in microseconds"
+	default 1000000
+	range 1 10000000
+
+config TIMEPULSE_INTERVAL_US
+	int "Synchronized timepulse interval in microseconds"
+	default 1000000
+	range 10000 10000000
+	help
+	  A value of 1000000 produces a GPS-style 1 PPS output.
+
+config TIMEPULSE_WIDTH_US
+	int "Synchronized timepulse high time in microseconds"
+	default 100000
+	range 1 999999
+	help
+	  The rising edge is the timing reference. A 100 ms high time is easy to
+	  observe on an oscilloscope and resembles a typical GPS 1 PPS output.
+
+config LED_TOGGLE_IMMEDIATELY_ON_SEND_OR_RECEIVE
+	bool "Enable immediate LED toggling upon sending or receiving data"
+	help
+	  Enable immediate toggling of LED2 when isochronous
+	  data is sent or received. This allows for measurment
+	  of the mimimum end-to-end latency.
+
+endmenu
+
+source "Kconfig.zephyr"

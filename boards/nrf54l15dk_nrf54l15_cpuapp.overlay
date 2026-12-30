@@ -1,0 +1,20 @@
+/*
+ * Copyright (c) 2026 Abram Daniels
+ * SPDX-License-Identifier: MIT
+ */
+/* Oscilloscope output: P1.14 on both nRF54L15 DKs. LED3 shares this pin. */
+
+/ {
+	timepulse_outputs {
+		compatible = "gpio-leds";
+
+		timepulse0: timepulse_0 {
+			gpios = <&gpio1 14 GPIO_ACTIVE_HIGH>;
+			label = "Synchronized 1 PPS timepulse";
+		};
+	};
+
+	aliases {
+		timepulse0 = &timepulse0;
+	};
+};
