@@ -56,4 +56,4 @@ Built on Nordic Semiconductor's Bluetooth ISO time sync sample. Files
 with a Nordic copyright header are theirs, some with my changes. This project's code
 is MIT licensed, and Nordic's is under the license in `LICENSES/`.
 
-Thanks to Nathan Dusciuc for his assistance with the oscilloscope measurements, including calibration, and to Daniel Engel for suggesting the use of a PI control loop to tune the crystal.
+Thanks to Nathan Dusciuc for his assistance with the oscilloscope measurements, including calibration, and to Daniel Engel for suggesting the use of a PI control loop over my rudimentary proportional-only controller to tune the crystal.
