@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Phase simulation 
 # Credits: Abram Daniels, Oct 2026
-#          Claude Code (lines 243 and below)
+#          Claude Code / Codex (lines 247 and below)
 
 import matplotlib.pyplot as plt
 import numpy as np
