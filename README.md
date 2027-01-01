@@ -145,7 +145,7 @@ with a Nordic copyright header are theirs, some with my changes. This project's 
 Thanks to Nathan Dusciuc and Daniel Engel for their assistance with the measurements, including help with scope calibration. Specific thanks to Daniel Engel for suggesting the use of a PI control loop over my rudimentary proportional-only controller to tune the crystal.
 
 AI use disclosure: 
-GitHub CoPilot and Codex (OpenAI) were used extensively in the firmware port (`src/` and `tests/`), especially in the C implentations of Numpy methods used in the simulations. ChatGPT (OpenAI), and Claude (Anthropic) were used in research and help in further understanding specifics of signal theory and board documentation. Claude Code, Codex, and GitHub CoPilot were used in the newest simulation script to:
+GitHub CoPilot and Codex (OpenAI) were used extensively in the firmware port (`src/` and `tests/`), especially in the C implentations of Numpy methods used in the simulations.  ChatGPT (OpenAI), and Claude (Anthropic) were used in research, board tests (in `tools/`) and to help in further understanding specifics of signal theory and board documentation. Claude Code, Codex, and GitHub CoPilot were used in the newest simulation script to:
 1. implement some of the new features that were required after board tests and 
 2. verify that the role-swapping and last tone timestamping were plausible methods of measuring coarse offset and fixed (shared) delay.
 
